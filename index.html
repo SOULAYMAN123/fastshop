@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>إتمام الطلب</title>
+</head>
+
+<body>
+
+<h2>🛒 إتمام الطلب</h2>
+
+<div id="cartItems"></div>
+
+<h3 id="total"></h3>
+
+<input id="name" placeholder="الاسم"><br><br>
+<input id="address" placeholder="العنوان"><br><br>
+<input id="phone" placeholder="الهاتف"><br><br>
+
+<button onclick="placeOrder()">تأكيد الطلب</button>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadCart() {
+    let container = document.getElementById("cartItems");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    cart.forEach(item => {
+        total += item.price;
+        container.innerHTML += `<p>${item.name} - ${item.price} DH</p>`;
+    });
+
+    document.getElementById("total").innerText = "المجموع: " + total + " DH";
+}
+
+function placeOrder() {
+
+    let name = document.getElementById("name").value;
+    let address = document.getElementById("address").value;
+    let phone = document.getElementById("phone").value;
+
+    if (!name || !address || !phone) {
+        alert("املأ جميع المعلومات ❌");
+        return;
+    }
+
+    let order = {
+        name,
+        address,
+        phone,
+        cart
+    };
+
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    orders.push(order);
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+
+    alert("تم تأكيد الطلب 🎉");
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "index.html";
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

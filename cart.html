@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>السلة</title>
+
+<style>
+body {
+    font-family: Arial;
+    padding: 20px;
+}
+
+.item {
+    border-bottom: 1px solid #ccc;
+    padding: 10px;
+}
+
+button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 سلة المشتريات</h1>
+
+<div id="cart-items"></div>
+<h2 id="total"></h2>
+<button onclick="goToCheckout()">إتمام الطلب</button>
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart() {
+    let container = document.getElementById("cart-items");
+    let total = 0;
+
+    container.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        container.innerHTML += `
+            <div class="item">
+                ${item.name} - ${item.price} DH
+                <button onclick="removeItem(${index})">حذف</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").innerText = "المجموع: " + total + " DH";
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function goToCheckout() {
+    window.location.href = "checkout.html";
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>
